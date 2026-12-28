@@ -1,0 +1,27 @@
+/* meetings */
+.meetings-intro{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}
+.meetings-intro p{display:flex;gap:10px;align-items:center;flex:1 1 320px;margin:0;color:var(--mut)}
+.meetings-item{padding:0;margin-bottom:12px}
+button.meetings-head{width:100%;height:auto;min-height:72px;flex-wrap:wrap;justify-content:flex-start;gap:14px;padding:14px 20px;border:0;border-radius:18px;background:none;text-align:start}
+.meetings-head strong{font-size:15px;overflow-wrap:anywhere;min-width:0}
+.meetings-when{display:inline-flex;gap:8px;align-items:center;font-weight:500;color:var(--mut)}
+.meetings-head[aria-expanded=true]>svg.ic:last-child{transform:rotate(180deg)}
+.meetings-body{padding:4px 20px 6px;border-top:1px solid var(--line)}
+.meetings-body h4{margin:16px 0 8px}
+.meetings-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.meetings-people{display:flex;gap:6px;flex-wrap:wrap}
+.meetings-agenda{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.meetings-topic{--k:var(--amber);border:1px solid var(--line);border-inline-start:3px solid var(--k);border-radius:14px;padding:10px 14px;background:var(--card2);min-width:0}
+.meetings-topic.overdue{--k:var(--red)}.meetings-topic.pending{--k:var(--blue)}
+.meetings-topic h5{display:flex;justify-content:space-between;gap:8px;margin:0 0 6px;font-size:13.5px}
+.meetings-topic h5 b{color:var(--k)}
+.meetings-topic ul{list-style:none;margin:0;padding:0;max-height:240px;overflow:auto}
+.meetings-topic li{display:grid;padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.meetings-topic p{margin:0}
+.meetings-actions{margin-top:16px}
+.meetings-empty{margin-top:16px}
+.meetings-set{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;min-width:0}
+.meetings-find{width:100%;margin-bottom:8px}
+.meetings-checks{display:grid;gap:4px;max-height:220px;overflow:auto}
+.meetings-check{display:flex;gap:8px;align-items:center}
+.meetings-error{color:var(--red);background:#f25f5c1a;border-radius:10px;padding:8px 12px;margin:8px 0}
