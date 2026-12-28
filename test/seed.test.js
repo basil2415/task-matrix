@@ -6,7 +6,7 @@ import { seed } from "../server/seed.js";
 test("fills an empty system once", () => {
   const db = openDb(":memory:");
   assert.equal(seed(db, "demo-password"), "demo-password");
-  assert.equal(db.prepare("select count(*) n from tasks").get().n, 6);
+  assert.equal(db.prepare("select count(*) n from tasks").get().n, 22);
   assert.equal(seed(db), null);
-  assert.equal(db.prepare("select count(*) n from users").get().n, 4);
+  assert.equal(db.prepare("select count(*) n from users").get().n, 8);
 });

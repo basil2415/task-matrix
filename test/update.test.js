@@ -27,7 +27,7 @@ function setup(t, remote, { corrupt } = {}) {
 const read = (root, p) => readFileSync(join(root, p), "utf8");
 
 test("only app files are managed", () => {
-  for (const p of ["server/a.js", "public/js/x.js", "update.js"]) assert.ok(managed(p), p);
+  for (const p of ["server/a.js", "public/js/x.js", "update.js", "screenshots/01.png"]) assert.ok(managed(p), p);
   for (const p of ["data/app.db", "node.exe", "start.bat", "server/../node.exe", "test/a.js", "server\\a.js"]) assert.ok(!managed(p), p);
 });
 
@@ -61,4 +61,12 @@ test("a dropped request is retried", async (t) => {
   o.fetch = async (url) => { if (url.includes("raw.") && drops-- > 0) throw new Error("fetch failed"); return real(url); };
   await update(o);
   assert.equal(read(o.root, "server/index.js"), "new");
+});
+
+test("a newly managed folder arrives even without a new commit", async (t) => {
+  const o = setup(t, { "server/index.js": "new", "screenshots/a.png": "png" });
+  writeFileSync(join(o.root, "server/index.js"), "new");
+  writeFileSync(join(o.root, "data/version.json"), JSON.stringify({ sha: SHA, files: ["server/index.js"] }));
+  await update(o);
+  assert.equal(read(o.root, "screenshots/a.png"), "png");
 });

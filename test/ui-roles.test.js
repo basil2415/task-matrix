@@ -82,7 +82,7 @@ test("a head creating their own task sends no progress the server would refuse",
 test("task activity shows words, not server field keys", async () => {
   const me = await signIn("head.it@demo.test");
   const { tasks } = await api("/api/tasks?archived=0");
-  const task = tasks.find((x) => x.code === "T-DEMO01");
+  const task = tasks.find((x) => x.code === "T-DEMO001");
   await api("/api/tasks/" + task.id, { method: "PATCH", body: { notes: "changed", due_date: "2030-01-01" } });
   const main = await render("matrix", me);
   await find(main, "tr", task.code)[0].fire("click");

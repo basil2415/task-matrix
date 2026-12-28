@@ -45,17 +45,14 @@ Open <http://localhost:3000> in Edge or Chrome, sign in, and choose your own pas
 Sample data only: do not enter real company or personal information.
 
 ## Sample data (optional)
-Before adding anything of your own, run this in PowerShell:
 
-```powershell
-cd C:\task-matrix
-.\node.exe server\seed.js
-```
+Double-click `seed.bat` while the app is closed. It adds made-up departments, users, tasks, letters, meetings and plan goals, and prints one password for all the sample accounts (`gm@demo.test` is the general manager). Write the password down.
 
-It adds example units, people, tasks,
-letters and objectives, and prints one password for the demo accounts (shown once).
-It does nothing if there is already data. To start clean later, stop the app and delete the `data` folder
-(**this erases everything**).
+It only fills an empty system. To start again with fresh sample data, close the app, **rename** the `data` folder to `data-old`, then run `seed.bat`. Renaming keeps your old data.
+
+## Screenshots
+
+Pictures of every screen are in the `screenshots` folder. They arrive with the updates.
 
 ## Updates
 Every time you double-click `start.bat`, it checks GitHub and downloads only what changed.
