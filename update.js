@@ -10,8 +10,9 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const REPO = "basil2415/task-matrix";
-const ROOT_FILES = ["package.json", "update.js", "RUNDOWN.md"];
+const ROOT_FILES = ["package.json", "update.js", "RUNDOWN.md", "seed.bat"];
 const DIRS = ["server", "public", "screenshots"];
+const COVERS = [...DIRS, ...ROOT_FILES].join(); // what this updater looks after
 
 // Windows drops trailing dots and spaces (".. " means "..") and reads ":" as a drive or stream
 export const managed = (p) =>
@@ -48,8 +49,8 @@ export async function update({ root, fetch: get = fetch, log = console.log, chec
 
   const { sha } = await json(`https://api.github.com/repos/${REPO}/commits/main`);
   if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("unexpected answer from GitHub");
-  // a newer updater may manage more folders, so the same commit is compared again
-  if (sha === state.sha && state.dirs === DIRS.join()) return log("Up to date.");
+  // a newer updater may manage more files, so the same commit is compared again
+  if (sha === state.sha && state.covers === COVERS) return log("Up to date.");
 
   const tree = await json(`https://api.github.com/repos/${REPO}/git/trees/${sha}?recursive=1`);
   if (tree.truncated) throw new Error("file list is incomplete");
@@ -61,7 +62,7 @@ export async function update({ root, fetch: get = fetch, log = console.log, chec
 
   const save = () => {
     mkdirSync(dirname(stateFile), { recursive: true });
-    writeFileSync(stateFile, JSON.stringify({ sha, files: names, dirs: DIRS.join() }));
+    writeFileSync(stateFile, JSON.stringify({ sha, files: names, covers: COVERS }));
   };
   if (!changed.length && !removed.length) { save(); return log("Up to date."); }
 

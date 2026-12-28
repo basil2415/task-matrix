@@ -27,7 +27,7 @@ function setup(t, remote, { corrupt } = {}) {
 const read = (root, p) => readFileSync(join(root, p), "utf8");
 
 test("only app files are managed", () => {
-  for (const p of ["server/a.js", "public/js/x.js", "update.js", "screenshots/01.png"]) assert.ok(managed(p), p);
+  for (const p of ["server/a.js", "public/js/x.js", "update.js", "screenshots/01.png", "seed.bat"]) assert.ok(managed(p), p);
   for (const p of ["data/app.db", "node.exe", "start.bat", "server/../node.exe", "test/a.js", "server\\a.js"]) assert.ok(!managed(p), p);
 });
 
